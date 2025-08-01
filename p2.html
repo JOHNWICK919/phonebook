@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phonebook</title>
+    <script type="text/javascript">
+    function validation() {
+    var name = document.getElementById("name");
+    var errorSpan = document.getElementById("nameError");
+
+    // Clear previous error message
+    errorSpan.innerHTML = "";
+
+    if (name.value.trim().length == 0) {
+        errorSpan.innerHTML = "**Name must be filled**";
+        return false; // prevents form submission
+    }
+
+    // Optional: Allow form submission if no error
+    return true;
+    }
+    </script>
+
+
+    <style>
+        /* Center wrapper vertically and horizontally */
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .wrapper {
+            max-width: 400px;
+            margin: auto; /* horizontal centering */
+            padding: 20px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            position: relative;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #f9f9f9;
+        }
+        label {
+            display: block;
+            margin-bottom: 1px; /* 1 pixel space between labels */
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="address"],
+        select {
+            width: 100%;
+            padding: 6px 8px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        /* For radio and checkbox inputs, keep labels inline */
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-left: 0;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+        /* Group the radio buttons and checkboxes on same line */
+        .gender-group,
+        .course-group {
+            margin-bottom: 10px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            font-size: 16px;
+            background-color: #3f51b5;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #303f9f;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <h1>Phonebook</h1>
+        
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" />
+        <span id="nameError" style="color:red; font-size: 12px;"></span>
+
+        <label for="phone">Phone:</label>
+        <input type="text" id="phone" name="phone" />
+
+        <label for="address">Address:</label>
+        <input type="address" id="address" name="address" />
+
+        <label>Gender:</label>
+        <div class="gender-group">
+            <input type="radio" id="male" name="gender" value="Male" />
+            <label for="male" style="display:inline;font-weight:normal;">Male</label>
+
+            <input type="radio" id="female" name="gender" value="Female" />
+            <label for="female" style="display:inline;font-weight:normal;">Female</label>
+
+            <input type="radio" id="other" name="gender" value="Other" />
+            <label for="other" style="display:inline;font-weight:normal;">Other</label>
+        </div>
+
+        <label>Course:</label>
+        <div class="course-group">
+            <input type="checkbox" id="java" name="course" value="java" />
+            <label for="java" style="display:inline;font-weight:normal;">Java</label>
+
+            <input type="checkbox" id="html" name="course" value="html" />
+            <label for="html" style="display:inline;font-weight:normal;">Html</label>
+
+            <input type="checkbox" id="python" name="course" value="python" />
+            <label for="python" style="display:inline;font-weight:normal;">Python</label>
+        </div>
+
+        <label for="country">Country:</label>
+        <select id="country" name="country">
+            <option value="">--Select Country--</option>
+            <option value="Nepal">Nepal</option>
+            <option value="India">India</option>
+            <option value="China">China</option>
+            <option value="USA">USA</option>
+            <option value="UK">UK</option>
+        </select>
+
+        <button type="submit" onclick="return validation()" >Submit</button>
+    </div>
+</body>
+</html>

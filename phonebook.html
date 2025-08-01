@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phonebook</title>
+
+    <script>
+        function validation() {
+            const nameInput = document.getElementById('name');
+            const nameError = document.getElementById('nameError');
+            const nameValue = nameInput.value.trim();
+
+            if (nameValue === "") {
+                nameError.textContent = "*Name is required";
+                nameInput.focus();
+                return false;
+            } else {
+                nameError.textContent = "";
+                alert("Form submitted successfully!");
+                return true;
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .wrapper {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="address"],
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .gender-group, .course-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 8px;
+        }
+
+        .gender-group label,
+        .course-group label {
+            font-weight: 400;
+            color: #333;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #nameError {
+            font-size: 13px;
+            color: red;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .gender-group, .course-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <h1>Phonebook</h1>
+        
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" />
+        <span id="nameError"></span>
+
+        <label for="phone">Phone:</label>
+        <input type="text" id="phone" name="phone" />
+
+        <label for="address">Address:</label>
+        <input type="address" id="address" name="address" />
+
+        <label>Gender:</label>
+        <div class="gender-group">
+            <input type="radio" id="male" name="gender" value="Male" />
+            <label for="male">Male</label>
+
+            <input type="radio" id="female" name="gender" value="Female" />
+            <label for="female">Female</label>
+
+            <input type="radio" id="other" name="gender" value="Other" />
+            <label for="other">Other</label>
+        </div>
+
+        <label>Course:</label>
+        <div class="course-group">
+            <input type="checkbox" id="java" name="course" value="java" />
+            <label for="java">Java</label>
+
+            <input type="checkbox" id="html" name="course" value="html" />
+            <label for="html">Html</label>
+
+            <input type="checkbox" id="python" name="course" value="python" />
+            <label for="python">Python</label>
+        </div>
+
+        <label for="country">Country:</label>
+        <select id="country" name="country">
+            <option value="">--Select Country--</option>
+            <option value="Nepal">Nepal</option>
+            <option value="India">India</option>
+            <option value="China">China</option>
+            <option value="USA">USA</option>
+            <option value="UK">UK</option>
+        </select>
+
+        <button type="submit" onclick="return validation()">Submit</button>
+    </div>
+
+    
+</body>
+</html>
